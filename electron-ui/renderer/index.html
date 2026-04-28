@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AIThing Desktop</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="hero">
+      <div class="hero__badge">AIThing Desktop</div>
+      <h1>Secure HTML generation with a separate backend.</h1>
+      <p>Sign in, create an account, and send prompts to your Spring Boot service without touching Postman.</p>
+      <div class="hero__status">
+        <span class="dot"></span>
+        <span id="backend-status-text">Checking backend...</span>
+      </div>
+    </aside>
+
+    <main class="panel">
+      <section id="login-view" class="view is-active">
+        <h2>Sign In</h2>
+        <p class="muted">Use an existing account from your backend.</p>
+        <form id="login-form" class="form">
+          <label>
+            <span>Username</span>
+            <input id="login-username" name="username" type="text" autocomplete="username" required>
+          </label>
+          <label>
+            <span>Password</span>
+            <input id="login-password" name="password" type="password" autocomplete="current-password" required>
+          </label>
+          <button type="submit" class="button button--primary">Sign In</button>
+        </form>
+        <p id="login-message" class="message"></p>
+        <button id="show-register" class="button button--ghost" type="button">Don't have an account yet? Create account</button>
+      </section>
+
+      <section id="register-view" class="view">
+        <h2>Create Account</h2>
+        <p class="muted">New accounts are stored by the backend in its local `accounts.properties` file.</p>
+        <form id="register-form" class="form">
+          <label>
+            <span>Username</span>
+            <input id="register-username" name="username" type="text" autocomplete="username" required>
+          </label>
+          <label>
+            <span>Password</span>
+            <input id="register-password" name="password" type="password" autocomplete="new-password" required>
+          </label>
+          <button type="submit" class="button button--primary">Create Account</button>
+        </form>
+        <p id="register-message" class="message"></p>
+        <button id="show-login" class="button button--ghost" type="button">Back to login</button>
+      </section>
+
+      <section id="generator-view" class="view">
+        <div class="toolbar">
+          <div>
+            <h2>Generator</h2>
+            <p class="muted">Ask the backend for HTML and preview the result instantly.</p>
+          </div>
+          <button id="logout-button" class="button button--ghost" type="button">Log Out</button>
+        </div>
+
+        <form id="generate-form" class="form">
+          <label>
+            <span>Prompt</span>
+            <textarea id="prompt" rows="6" placeholder="Example: website with textbox and login form" required></textarea>
+          </label>
+          <button type="submit" class="button button--primary">Generate HTML</button>
+        </form>
+
+        <p id="generate-message" class="message"></p>
+
+        <div class="results">
+          <div class="results__pane">
+            <h3>HTML Response</h3>
+            <textarea id="html-output" rows="18" readonly></textarea>
+          </div>
+          <div class="results__pane">
+            <h3>Preview</h3>
+            <iframe id="preview" title="HTML preview"></iframe>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="./renderer.js"></script>
+</body>
+</html>
